@@ -1,0 +1,6 @@
+interface:
+  display_name: "沟通"
+  short_description: "在需要时澄清或确认当前想法，不要求每轮达成一致。"
+  default_prompt: "使用 $communication 和我把当前想法谈清楚。"
+policy:
+  allow_implicit_invocation: true
