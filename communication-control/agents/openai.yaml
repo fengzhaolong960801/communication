@@ -1,6 +1,0 @@
-interface:
-  display_name: "项目协调"
-  short_description: "Coordinate delegated work with independent review and evidence"
-  default_prompt: "使用 $communication-control 协调这个项目任务，完成派发、审查和验证。"
-policy:
-  allow_implicit_invocation: true

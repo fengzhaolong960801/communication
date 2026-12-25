@@ -1,6 +1,6 @@
 interface:
   display_name: "沟通"
-  short_description: "在需要时澄清或确认当前想法，不要求每轮达成一致。"
-  default_prompt: "使用 $communication 和我把当前想法谈清楚。"
+  short_description: "在需求形成阶段诊断、探索并帮助用户形成判断"
+  default_prompt: "使用 $communication 帮我理解当前想法并主导中间过程，必要时组织专业观察；只有需要我决定目标、取舍、范围或验收时再询问我，明确授权后再交接执行。"
 policy:
   allow_implicit_invocation: true
