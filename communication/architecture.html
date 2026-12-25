@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>沟通协调架构</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f4f7fb;
+  --panel: #fff;
+  --ink: #17202b;
+  --muted: #607086;
+  --line: #d8e0ea;
+  --blue: #eaf3ff;
+  --blue-line: #8bb8f5;
+  --purple: #f3edff;
+  --purple-line: #b39ae8;
+  --green: #eaf8f0;
+  --green-line: #86c69d;
+  --amber: #fff5df;
+  --amber-line: #e2b968;
+  --rose: #fff0f1;
+  --rose-line: #e6a0a6;
+  --slate: #eef2f7;
+  --slate-line: #aebccc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 30px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.page { max-width: 1240px; margin: 0 auto; }
+h1 { margin: 0 0 8px; font-size: 32px; line-height: 1.2; }
+h2 { margin: 0 0 14px; font-size: 21px; }
+h3 { margin: 0 0 5px; font-size: 16px; }
+p { margin: 0; }
+.lede { max-width: 900px; color: var(--muted); }
+.section { margin-top: 26px; }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 5px 20px rgba(32, 53, 80, .045);
+}
+.badge {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--slate);
+  color: #41536b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.flow, .stack, .timeline { display: grid; gap: 9px; }
+.node {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 17px;
+}
+.node p, .card p, td { color: var(--muted); }
+.node-user { background: var(--blue); border-color: var(--blue-line); }
+.node-coordinator { background: var(--purple); border-color: var(--purple-line); }
+.node-agent { background: var(--green); border-color: var(--green-line); }
+.node-loop { background: #f8f5ff; border: 1px dashed var(--purple-line); }
+.node-decision { background: #eef8ff; border-color: #8bcfe2; }
+.node-auth { background: var(--amber); border-color: var(--amber-line); }
+.node-execute { background: var(--rose); border-color: var(--rose-line); }
+.arrow { text-align: center; color: var(--muted); font-size: 22px; line-height: 1; }
+.grid-2, .grid-3, .grid-4 {
+  display: grid;
+  gap: 12px;
+}
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.card {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 13px;
+  background: #fff;
+}
+.card strong { display: block; margin-bottom: 4px; }
+.card .small { font-size: 13px; color: var(--muted); }
+.layer {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 16px;
+  align-items: start;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 15px;
+}
+.layer-title { font-weight: 700; }
+.layer-detail { color: var(--muted); }
+.layer-detail code { color: var(--ink); }
+.layer-blue { background: var(--blue); border-color: var(--blue-line); }
+.layer-purple { background: var(--purple); border-color: var(--purple-line); }
+.layer-green { background: var(--green); border-color: var(--green-line); }
+.layer-amber { background: var(--amber); border-color: var(--amber-line); }
+.layer-slate { background: var(--slate); border-color: var(--slate-line); }
+.connector { text-align: center; color: var(--muted); font-size: 20px; }
+.state-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+.state {
+  min-height: 84px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+.state b { display: block; font-size: 13px; }
+.state span { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+.state.active { background: var(--purple); border-color: var(--purple-line); }
+.state.execute { background: var(--rose); border-color: var(--rose-line); }
+.timeline-item {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.timeline-item:last-child { border-bottom: 0; }
+.timeline-key { font-weight: 700; }
+.timeline-value { color: var(--muted); }
+.callout {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--blue-line);
+  border-radius: 0 8px 8px 0;
+  background: var(--blue);
+}
+.warning {
+  padding: 12px 14px;
+  border: 1px solid var(--amber-line);
+  border-radius: 10px;
+  background: var(--amber);
+}
+pre {
+  margin: 0;
+  padding: 16px;
+  overflow-x: auto;
+  border-radius: 10px;
+  background: #101722;
+  color: #e8edf5;
+  font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+table { width: 100%; border-collapse: collapse; }
+th, td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+th { color: var(--muted); font-weight: 700; }
+code { font: .92em ui-monospace, SFMono-Regular, Menlo, monospace; }
+@media (max-width: 900px) {
+  body { padding: 18px; }
+  .grid-4, .grid-3, .state-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .layer { grid-template-columns: 1fr; gap: 6px; }
+}
+@media (max-width: 620px) {
+  .grid-2, .grid-3, .grid-4, .state-strip { grid-template-columns: 1fr; }
+  .timeline-item { grid-template-columns: 1fr; gap: 4px; }
+  h1 { font-size: 27px; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <span class="badge">沟通协调架构</span>
+  <h1>沟通协调器如何帮助用户形成需求并进入执行</h1>
+  <p class="lede">这张图说明沟通协调的核心流程，以及让这条流程能够持续运行的实现支撑。</p>
+
+  <section class="section panel">
+    <h2>一、架构组成</h2>
+    <div class="grid-2">
+      <div class="card" style="background:var(--blue)">
+        <strong>核心流程</strong>
+        <p class="small">用户表达、协调器理解、专业代理独立观察、协调器解释、用户补充、形成需求和明确授权。</p>
+      </div>
+      <div class="card" style="background:var(--purple)">
+        <strong>实现支撑</strong>
+        <p class="small">共享规则、项目状态、任务记录、记忆、代理角色、执行工作流和独立审查。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section panel">
+    <h2>二、核心沟通循环</h2>
+    <div class="flow">
+      <div class="node node-user">
+        <h3>1. 用户表达感受或想法</h3>
+        <p>用户可以从直觉、困惑、矛盾或不完整的表达开始。原话被保留，不能直接当成已经完成的规格。</p>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node node-coordinator">
+        <h3>2. 协调器判断当前需要什么帮助</h3>
+        <p>判断当前是在接收表达、调查问题、解释和继续讨论、确认需求，还是已经进入执行后的审查。需要帮助时决定是继续沟通，还是请一个或多个专业代理独立观察。</p>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node node-agent">
+        <h3>3. 专业代理独立观察、分析和诊断</h3>
+        <p>诊断阶段默认只读。代理报告事实、专业规范、判断、与用户感受的关系、替代解释和不确定性，不修改业务产物，也不替用户决定目标。</p>
+        <div class="grid-3" style="margin-top:12px">
+          <div class="card"><strong>独立观察</strong><p class="small">先看对象、目标和场景，形成自己的判断。</p></div>
+          <div class="card"><strong>多视角调查</strong><p class="small">需要时请多个代理分别观察，保持独立上下文。</p></div>
+          <div class="card"><strong>分开保存结果</strong><p class="small">协调器比较证据和推理，不用代理数量或多数票替代判断。</p></div>
+        </div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node node-decision">
+        <h3>4. 协调器理解并解释给用户</h3>
+        <p>把事实、专业规范、暂时判断、用户感受关系和不确定性翻译成用户可以判断的语言。新想法标为提议，不伪装成用户需求。</p>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node node-loop">
+        <h3>5. 用户补充、纠正或继续追问</h3>
+        <p>用户可以说“更接近了”“不是这个点”“我还是觉得别扭”，也可以补充新的场景和取舍。</p>
+      </div>
+      <div class="arrow">↺</div>
+      <div class="node node-coordinator">
+        <h3>6. 回到协调器继续探索</h3>
+        <p>协调器根据新信息重新检查判断，必要时重新组织独立观察。这个循环持续到双方形成足够的共同理解。</p>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node node-decision">
+        <h3>7. 形成用户确认的需求</h3>
+        <p>记录目标、范围、取舍、验收方式和未决假设。用户确认一个解释或方向，只更新理解层，不自动产生执行授权。</p>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node node-auth">
+        <h3>8. 用户明确授权实施</h3>
+        <p>授权必须绑定具体行动和范围。无法确定“好的”“继续”对应哪个行动时，授权保持未确认。</p>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node node-execute">
+        <h3>9. 进入执行、技术审查和产品验收</h3>
+        <p>协调器把已确认任务交给执行工作流和专业代理，收集代码、测试、截图或其他证据，安排独立审查，再交给用户做产品验收。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section panel">
+    <h2>协调器的判断原则</h2>
+    <div class="grid-3">
+      <div class="card" style="background:var(--blue)">
+        <strong>客观作为判断基础</strong>
+        <p class="small">先基于可观察事实和专业规范形成判断，再把用户的主观感受作为重要输入，用来发现体验、价值取舍和尚未解释的问题。</p>
+      </div>
+      <div class="card" style="background:var(--purple)">
+        <strong>主线优先</strong>
+        <p class="small">会改变目标、前提或投入的发现进入当前主线。其他有价值的发现简短提醒或暂时保存。</p>
+      </div>
+      <div class="card" style="background:var(--green)">
+        <strong>主动发现分级处理</strong>
+        <p class="small">重要发现立即展开，次要发现简短提醒，关联较弱的内容暂存，不打断当前讨论。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section panel">
+    <h2>四、实现支撑的四个层次</h2>
+    <div class="stack">
+      <div class="layer layer-blue">
+        <div class="layer-title">交互层<br>用户面对的主会话</div>
+        <div class="layer-detail">主会话承担协调器角色。它保留用户对话、解释专业代理结果、判断当前阶段、维护主线并等待授权。主会话不直接代替专业代理完成架构、代码、评审或测试。</div>
+      </div>
+      <div class="connector">↓ 读取共享规则并建立任务记录</div>
+      <div class="layer layer-purple">
+        <div class="layer-title">协议层<br>沟通规则文件</div>
+        <div class="layer-detail"><code>~/.agents/skills/communication/SKILL.md</code> 定义阶段边界、信息分层、诊断交接、代理选择、授权和执行交接。<code>~/.agents/rules/agent-roles.md</code> 定义专业角色和职责边界。</div>
+      </div>
+      <div class="connector">↓ 写入项目范围内的协调状态</div>
+      <div class="layer layer-green">
+        <div class="layer-title">状态层<br>项目协调目录</div>
+        <div class="layer-detail">协调记录脚本只管理过程记录，不修改业务源码。它创建任务说明、任务账本、事件、任务交接、报告、审查、证据和本任务需要的记忆摘要。</div>
+      </div>
+      <div class="connector">↓ 按任务需要组织专业代理和执行工作流</div>
+      <div class="layer layer-amber">
+        <div class="layer-title">执行层<br>专业代理和执行工作流</div>
+        <div class="layer-detail">协调器按问题选择专业代理。授权后，把已确认的任务交给适合的执行工作流。执行层负责传入任务范围、接收工作结果、保存证据并回传协调器。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section panel">
+    <h2>五、一个任务的状态机</h2>
+    <div class="state-strip">
+      <div class="state active"><b>接收表达</b><span>intake</span></div>
+      <div class="state active"><b>调查问题</b><span>diagnosis</span></div>
+      <div class="state active"><b>解释并继续探索</b><span>synthesis</span></div>
+      <div class="state active"><b>确认需求</b><span>decision</span></div>
+      <div class="state execute"><b>授权后交接</b><span>handoff</span></div>
+      <div class="state execute"><b>技术审查</b><span>technical_review</span></div>
+      <div class="state execute"><b>用户验收</b><span>product_acceptance</span></div>
+    </div>
+    <table style="margin-top:14px">
+      <thead><tr><th>阶段</th><th>协调器做什么</th><th>允许的副作用</th><th>主要记录</th></tr></thead>
+      <tbody>
+        <tr><td>接收表达（<code>intake</code>）</td><td>保留用户原话，判断问题类型。</td><td>只写协调记录。</td><td><code>brief.md</code>、任务事件</td></tr>
+        <tr><td>调查问题（<code>diagnosis</code>）</td><td>组织独立观察，收集事实和判断。</td><td>只读业务对象。</td><td>诊断交接、报告目录</td></tr>
+        <tr><td>解释并继续探索（<code>synthesis</code>）</td><td>解释结果，接收用户纠正，维护主线。</td><td>只写协调记录。</td><td>综合记录、任务账本</td></tr>
+        <tr><td>确认需求（<code>decision</code>）</td><td>记录用户确认的目标、范围和验收方式。</td><td>仍不修改业务产物。</td><td>任务说明、任务账本；需要时生成记忆候选</td></tr>
+        <tr><td>授权后交接（<code>handoff</code>）</td><td>校验明确授权，生成执行交接。</td><td>仅允许授权范围内的执行。</td><td>授权记录、执行交接</td></tr>
+        <tr><td>技术审查（<code>technical_review</code>）</td><td>安排独立审查，区分已完成、已验证和未验证。</td><td>按审查范围读写。</td><td>审查记录、证据目录、结果报告</td></tr>
+        <tr><td>用户验收（<code>product_acceptance</code>）</td><td>把证据和风险交给用户决定。</td><td>产品验收由用户完成。</td><td>验收结论和后续任务</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section panel">
+    <h2>六、文件职责和落点</h2>
+    <div class="grid-2">
+      <pre>用户级规范
+~/.agents/
+├── skills/communication/
+│   ├── SKILL.md
+│   ├── references/
+│   │   ├── protocol.md
+│   │   ├── runtime.md
+│   │   └── project-integration.md
+│   └── scripts/
+│       ├── communication_runtime.py
+│       └── 执行交接接口（按项目接入）
+└── rules/agent-roles.md
+
+启动入口
+└── 会话开始时读取上面的两个正式文件</pre>
+      <pre>项目级状态
+&lt;project&gt;/
+├── AGENTS.md
+└── .communication/
+    ├── memory/
+    │   ├── index.md
+    │   ├── records/
+    │   ├── candidates/
+    │   └── events.log
+    └── work/
+        └── &lt;task-id&gt;/
+            ├── brief.md
+            ├── ledger.md
+            ├── memory-slice.md
+            ├── events.log
+            ├── handoffs/
+            ├── reports/
+            ├── reviews/
+            └── evidence/</pre>
+    </div>
+    <div class="callout">启动入口只读取共享沟通规则和角色规则。项目只保存自身约束和任务状态。</div>
+  </section>
+
+  <section class="section panel">
+    <h2>七、专业代理如何协作</h2>
+    <div class="grid-3">
+      <div class="card" style="background:var(--blue)">
+        <strong>按当前需要选择专业代理</strong>
+        <p>协调器根据当前阶段和任务需要，选择一个或多个合适的专业代理。代理可以承担调查、架构设计、实现、评审或测试等职责。</p>
+      </div>
+      <div class="card" style="background:var(--green)">
+        <strong>一个或多个代理</strong>
+        <p>简单问题可以请一个代理。容易受到主观评价影响的问题，可以请多个代理分别观察，保持独立上下文。</p>
+      </div>
+      <div class="card" style="background:var(--purple)">
+        <strong>结果回到协调器</strong>
+        <p>专业代理只返回观察、判断、证据和不确定性。协调器负责比较、解释和继续与用户讨论。</p>
+      </div>
+    </div>
+    <div class="callout">代理的选择由任务需要决定。协调器只依赖角色职责、任务范围和代理返回的结果。</div>
+  </section>
+
+  <section class="section panel">
+    <h2>八、记忆如何真正工作</h2>
+    <div class="timeline">
+      <div class="timeline-item"><div class="timeline-key">读取</div><div class="timeline-value">协调器先读个人记忆和项目记忆的 <code>index.md</code>，只展开本任务需要的已确认记录。</div></div>
+      <div class="timeline-item"><div class="timeline-key">任务摘要</div><div class="timeline-value"><code>memory-slice.md</code> 是本任务需要的记忆摘要，不是第三套记忆。它记录本任务实际使用了哪些记录、适用范围是什么。</div></div>
+      <div class="timeline-item"><div class="timeline-key">候选</div><div class="timeline-value">新发现先写入 <code>candidates/</code>，状态是“待确认”。任务中的临时观察不会自动升级为长期记忆。</div></div>
+      <div class="timeline-item"><div class="timeline-key">确认</div><div class="timeline-value">只有用户明确确认或有充分证据时，才创建“已确认记录”，并写入确认人和证据。</div></div>
+      <div class="timeline-item"><div class="timeline-key">使用和复核</div><div class="timeline-value">使用结果追加观察。新事实出现时创建新记录并标记旧记录已被替代。用户要求遗忘时删除选中记录，只保留最小审计事件。</div></div>
+    </div>
+    <div class="grid-3" style="margin-top:14px">
+      <div class="card"><strong>个人记忆</strong><p class="small"><code>~/.communication/memory/personal/</code>。只放确认过的稳定偏好和工作习惯。</p></div>
+      <div class="card"><strong>项目记忆</strong><p class="small"><code>&lt;project&gt;/.communication/memory/</code>。只放确认过的项目事实、决策和实践。</p></div>
+      <div class="card"><strong>任务历史</strong><p class="small"><code>&lt;project&gt;/.communication/work/&lt;task-id&gt;/</code>。放过程证据，不自动升级成长期记忆。</p></div>
+    </div>
+  </section>
+
+  <section class="section panel">
+    <h2>九、授权后的执行交接</h2>
+    <div class="grid-3">
+      <div class="card" style="background:var(--amber)"><strong>选择执行工作流</strong><p class="small">根据任务类型、复杂度、风险和是否需要独立任务，选择适合的规划、实现、测试和审查流程。选择本身不授予授权。</p></div>
+      <div class="card" style="background:var(--blue)"><strong>生成任务交接包</strong><p class="small">交接包必须包含原始请求、已确认目标、允许和禁止的范围、约束、授权、验收和审查计划。</p></div>
+      <div class="card" style="background:var(--green)"><strong>回收结果</strong><p class="small">执行代理回传代码差异、测试、日志、截图和未验证项。协调器把结果写入报告，再安排独立审查。</p></div>
+    </div>
+    <div class="callout">执行代理只能在任务交接中写明的允许范围内工作。需要扩大范围时必须回到协调器，由协调器取得新的明确授权。技术完成不等于产品验收完成。</div>
+  </section>
+
+  <section class="section panel">
+    <h2>十、新会话、已有会话和任务恢复</h2>
+    <div class="grid-3">
+      <div class="card"><strong>新会话</strong><p class="small">会话启动时加载共享沟通规则和角色规则。用户只需要提供当前任务原话，不复制整份协议。</p></div>
+      <div class="card"><strong>已有会话</strong><p class="small">已经打开的旧对话不会自动获得后来新增的规则。需要重新加载规则，或者根据任务账本和项目状态启动新的协调器对话。</p></div>
+      <div class="card"><strong>中断后恢复</strong><p class="small">先读 <code>brief.md</code>、最新 <code>ledger.md</code>、事件尾部、<code>memory-slice.md</code> 和下一步所需记录。状态不清楚时先记录不确定性，不推断授权。</p></div>
+    </div>
+  </section>
+
+  <section class="section panel">
+    <h2>十一、必须保持的架构约束</h2>
+    <div class="grid-2">
+      <div class="warning"><strong>主会话与专业代理分工</strong><p>协调器负责沟通、判断、派发和汇总。专业代理负责各自范围内的观察、设计、实现、评审或测试。</p></div>
+      <div class="warning"><strong>单一来源</strong><p>沟通规则只有一个共享来源。入口文件不复制协议，项目不复制全局角色规则。</p></div>
+      <div class="warning"><strong>单一协调写入者</strong><p>协调器负责写任务账本、事件、任务交接和记忆记录。执行代理返回报告和证据，不重写协调账本。</p></div>
+      <div class="warning"><strong>阶段边界</strong><p>需求形成前不修改业务产物。明确授权是进入执行工作流的条件。</p></div>
+      <div class="warning"><strong>证据边界</strong><p>代理的判断、协调器的推断、用户确认的结论和技术证据必须分开保存，不能互相冒充。</p></div>
+      <div class="warning"><strong>协调器统一汇总</strong><p>专业代理返回观察、证据和结果，协调器负责比较、解释并交给用户验收。</p></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
