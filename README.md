@@ -2,8 +2,6 @@
 
 [English](README.en.md)
 
-仓库：<https://github.com/fengzhaolong960801/communication>
-
 Communication 是一个帮助用户和 AI 共同形成需求的沟通协调 skill。
 
 用户可以从直觉、感受、困惑或还没有说清楚的想法开始。协调器负责理解表达、组织专业观察、解释判断、继续探索，并在用户明确授权后交接执行。
@@ -45,8 +43,6 @@ flowchart TD
 从仓库获取 `communication/` 目录，并安装到你的 skill 目录：
 
 ```sh
-git clone https://github.com/fengzhaolong960801/communication.git
-cd communication
 cp -R communication <skills-root>/communication
 ```
 
