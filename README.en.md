@@ -2,6 +2,8 @@
 
 [中文](README.md)
 
+Repository: <https://github.com/fengzhaolong960801/communication>
+
 Communication is a coordination skill for forming requirements through conversation.
 
 A user can start with an intuition, a feeling, a concern, or an incomplete idea. The coordinator helps understand the expression, organizes professional observation, explains the reasoning, continues exploration, and hands work to an execution workflow only after explicit authorization.
@@ -40,9 +42,11 @@ The coordinator does not require the user to translate a vague feeling into prof
 
 ## Install
 
-Copy the `communication/` directory into a skill directory that your environment can discover:
+Get the repository and copy the `communication/` directory into a skill directory:
 
 ```sh
+git clone https://github.com/fengzhaolong960801/communication.git
+cd communication
 cp -R communication <skills-root>/communication
 ```
 
