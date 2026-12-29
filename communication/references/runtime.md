@@ -89,7 +89,7 @@ python3 scripts/communication_runtime.py review-write <project-root> \
   --task-id <task-id> --json-file <review.json>
 ```
 
-`dispatch-write`、`report-write` 和 `review-write` 只管理任务目录中的文件协议和事件记录，不启动具体代理。当前接入方式负责启动专业代理并把它们返回的 JSON 交给这些命令归档。
+`dispatch-write`、`report-write` 和 `review-write` 负责把派发计划、专业报告、独立审查和事件记录写入任务目录。协调器在相应阶段调用这些命令，保持任务记录完整。
 
 ### Candidate and confirmation
 

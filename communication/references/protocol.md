@@ -62,7 +62,7 @@ status: pending # pending | active | complete | blocked | cancelled
 
 ## 3. 专业代理计划
 
-协调器可以使用 `agent-dispatch-plan.v1` 记录需要哪些角色和交付物。这个计划描述任务需要，不描述具体启动方式。
+协调器使用 `agent-dispatch-plan.v1` 记录任务所需的角色、独立上下文、写入范围和交付物。
 
 ```yaml
 schema: agent-dispatch-plan.v1
@@ -86,7 +86,6 @@ status: planned # planned | dispatched | partial | blocked | complete
 limitations: []
 ```
 
-具体的代理启动和报告回收由当前接入方式完成，不改变上面的角色、范围和交付要求。
 
 ## 4. 诊断报告
 
