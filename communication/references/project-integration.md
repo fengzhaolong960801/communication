@@ -1,5 +1,7 @@
 # communication 项目接入说明
 
+> 本文面向 AI 协调器和维护者，不是普通用户操作手册。
+
 本文说明如何把 communication 接入一个项目，并按固定顺序启动和恢复任务。项目记录统一存放在 <project>/.communication/，个人记忆存放在 ~/.communication/memory/personal/。
 
 ## 正式文件

@@ -1,5 +1,7 @@
 # Communication runtime protocol
 
+> 本文面向 AI 协调器和维护者，说明任务记录和记忆命令。
+
 `scripts/communication_runtime.py` stores communication v2 coordination state
 with the Python standard library. It writes task coordination files under
 `.communication` and never edits business source files.
