@@ -1,0 +1,45 @@
+{
+  "schema": "execution-handoff.v1",
+  "raw_user_request": "把已经确认的创建流程按讨论结果实现",
+  "confirmed_goal": "让创建流程循序渐进，降低用户理解负担",
+  "scope_in": [
+    "创建流程相关页面",
+    "创建流程相关组件"
+  ],
+  "scope_out": [
+    "无关页面",
+    "后端接口"
+  ],
+  "constraints": [
+    "保持现有业务数据结构"
+  ],
+  "authorization": {
+    "status": "explicit",
+    "scope": [
+      "创建流程相关页面",
+      "创建流程相关组件"
+    ],
+    "evidence": "用户明确授权实现已经确认的创建流程"
+  },
+  "technical_acceptance": {
+    "required": true,
+    "criteria": [
+      "页面构建通过",
+      "相关测试通过"
+    ],
+    "evidence_expected": [
+      "代码差异",
+      "测试结果"
+    ]
+  },
+  "product_acceptance": {
+    "owner": "user",
+    "criteria": [
+      "用户确认流程更容易理解和使用"
+    ]
+  },
+  "review_plan": {
+    "fresh_context": true,
+    "reviewer_role": "独立评审代理"
+  }
+}

@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Compile scripts
+        run: python3 -m py_compile communication/scripts/communication_runtime.py communication/scripts/superpowers_adapter.py
+      - name: Run smoke test
+        run: python3 tests/smoke_test.py
+      - name: Check documentation links
+        run: python3 tests/check_docs.py

@@ -82,6 +82,15 @@ cp -R communication <skills-root>/communication
 
 执行交接必须包含已确认目标、范围、约束、明确授权、验收标准和独立审查计划。技术完成不等于产品验收完成。
 
+## 示例和贡献
+
+- [需求形成示例](examples/requirement-formation.md)
+- [执行交接示例](examples/explicit-execution-handoff.json)
+- [贡献指南](CONTRIBUTING.md)
+- [变更记录](CHANGELOG.md)
+
+仓库包含 GitHub Actions CI，会检查脚本编译、运行 smoke test 和文档链接。
+
 ## 文档入口
 
 - [AI/维护者指南](AI_GUIDE.md)

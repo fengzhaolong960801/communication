@@ -82,6 +82,15 @@ Discussion, diagnosis, and requirement formation do not modify business artifact
 
 An execution handoff must include the confirmed goal, scope, constraints, explicit authorization, acceptance criteria, and an independent review plan. Technical completion is separate from product acceptance.
 
+## Examples and contribution
+
+- [Requirement formation example](examples/requirement-formation.md)
+- [Execution handoff example](examples/explicit-execution-handoff.json)
+- [Contributing guide](CONTRIBUTING.md)
+- [Changelog](CHANGELOG.md)
+
+The repository includes GitHub Actions CI for script compilation, the smoke test, and documentation links.
+
 ## Documentation
 
 - [AI and maintainer guide](AI_GUIDE.md)
