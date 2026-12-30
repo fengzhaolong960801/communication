@@ -1,5 +1,5 @@
 {
-  "name": "communication-expert",
+  "name": "communication-coordinator",
   "version": "0.1.0",
   "description": "A communication coordinator that helps users form requirements from unclear feelings and ideas before authorized execution.",
   "author": {
@@ -28,7 +28,7 @@
     "en": "Help me understand and form my current idea before execution.",
     "zh": "先帮我理解并形成当前想法，再决定是否执行。"
   },
-  "plugin": "communication-expert",
+  "plugin": "communication-coordinator",
   "license": "MIT",
   "homepage": "https://github.com/fengzhaolong960801/communication",
   "keywords": [
