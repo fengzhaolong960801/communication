@@ -1,0 +1,52 @@
+{
+  "name": "communication-expert",
+  "version": "0.1.0",
+  "description": "A communication coordinator that helps users form requirements from unclear feelings and ideas before authorized execution.",
+  "author": {
+    "name": "冯照龙",
+    "email": "17335354213@163.com"
+  },
+  "agents": ["./agents/communication-coordinator.md"],
+  "skills": ["./skills/communication"],
+  "expertType": "agent",
+  "agentName": "communication-coordinator",
+  "displayName": {
+    "en": "Communication Coordinator",
+    "zh": "沟通协调专家"
+  },
+  "profession": {
+    "en": "Requirements Formation and Communication Coordinator",
+    "zh": "需求形成与沟通协调专家"
+  },
+  "displayDescription": {
+    "en": "Helps users turn unclear feelings and ideas into validated requirements through independent observation, explanation, and explicit authorization.",
+    "zh": "帮助你从模糊感受和不完整想法出发，理解问题、形成需求，并在明确授权后推进执行。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "01-ProductDesign",
+  "defaultInitPrompt": {
+    "en": "Help me understand and form my current idea before execution.",
+    "zh": "先帮我理解并形成当前想法，再决定是否执行。"
+  },
+  "plugin": "communication-expert",
+  "license": "MIT",
+  "homepage": "https://github.com/fengzhaolong960801/communication",
+  "keywords": [
+    "requirements discovery",
+    "communication",
+    "human AI collaboration",
+    "需求探索",
+    "沟通协调",
+    "AI 协作"
+  ],
+  "tags": [
+    { "en": "Requirements Discovery", "zh": "需求探索" },
+    { "en": "Communication", "zh": "沟通协调" },
+    { "en": "Human-AI Collaboration", "zh": "AI 协作" }
+  ],
+  "quickPrompts": [
+    { "en": "Help me understand and form my current idea before execution.", "zh": "先帮我理解并形成当前想法，再决定是否执行。" },
+    { "en": "This page feels strange. Help me understand why.", "zh": "这个页面感觉怪怪的，帮我理解这种感觉可能从哪里来。" },
+    { "en": "Help me turn this discussion into an authorized execution task.", "zh": "帮我把这次讨论形成明确任务，再判断是否授权执行。" }
+  ]
+}
